@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request an account | Sunrise General Hospital</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-public="1" data-title="Request an account">
+<div class="auth"><aside class="auth-side"><a class="brand" href="login.html"><img src="images/logo.svg" alt=""><span class="js-hospital">Sunrise General Hospital</span></a>
+<div class="pitch"><h2>Patient care, organised in one place.</h2><ul><li>Secure staff portal with role-based access</li><li>Accounts are approved by hospital management</li><li>Every sensitive action is recorded</li></ul></div>
+<p class="small js-hospital">Sunrise General Hospital</p></aside><main class="auth-main"><div class="card auth-card"><h1>Request an account</h1><p class="muted">Your request is reviewed by hospital management. You can sign in after it is approved.</p><div id="msg"></div><div id="formErrors"></div>
+<form id="registerForm" enctype="multipart/form-data"><div class="form-grid two">
+<div class="field"><label class="req" for="full_name">Full name</label><input id="full_name" name="full_name" required maxlength="100"></div>
+<div class="field"><label class="req" for="email">Email</label><input id="email" name="email" type="email" required maxlength="120"></div>
+<div class="field"><label class="req" for="phone">Phone number</label><input id="phone" name="phone" type="tel" required maxlength="20" pattern="[0-9+\-\s]{7,20}" title="Digits, spaces, + and - only" placeholder="01711-234567"></div>
+<div class="field"><label class="req" for="username">Username</label><input id="username" name="username" required maxlength="30" pattern="[A-Za-z0-9._\-]{3,30}" title="3-30 letters, numbers, dot, dash or underscore"></div>
+<div class="field"><label class="req" for="password">Password</label><input id="password" name="password" type="password" required minlength="8" autocomplete="new-password"></div>
+<div class="field"><label class="req" for="confirm_password">Confirm password</label><input id="confirm_password" name="confirm_password" type="password" required minlength="8" autocomplete="new-password"></div>
+<div class="field"><label class="req" for="role_id">Role you are requesting</label><select id="role_id" name="role_id" required><option value="">Choose...</option></select></div>
+<div class="field" id="deptWrap"><label for="department_id" id="deptLabel">Department</label><select id="department_id" name="department_id"><option value="">None</option></select></div>
+<div class="field"><label class="req" for="employee_id" id="empLabel">Employee ID</label><input id="employee_id" name="employee_id" maxlength="40"></div>
+<div class="field" id="specWrap" hidden><label class="req" for="specialization">Specialization</label><input id="specialization" name="specialization" maxlength="100"></div>
+<div class="field" id="jobWrap"><label for="job_title">Job title</label><input id="job_title" name="job_title" maxlength="100"></div>
+<div class="field full"><label for="photo">Profile photograph (optional, JPG/PNG, max 2 MB)</label><input id="photo" name="photo" type="file" accept="image/png,image/jpeg"></div></div>
+<p class="hint" style="margin-bottom:8px">Password: at least 8 characters with a letter and a number.</p><button class="btn block" type="submit">Submit request</button></form>
+<p class="auth-switch">Already approved? <a href="login.html">Sign in</a></p></div></main></div>
+<script src="js/common.js"></script><script src="js/register.js"></script></body></html>

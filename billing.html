@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing | Sunrise General Hospital</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading" data-page="billing.html" data-title="Billing">
+<div class="app">
+  <input type="checkbox" id="nav-toggle" aria-label="Toggle navigation">
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="index.html"><img src="images/logo.svg" alt=""><span><span class="js-hospital">Sunrise General Hospital</span><small class="js-portal"></small></span></a>
+    <nav class="nav" id="navList"></nav>
+    <div class="sidebar-foot js-hospital">Sunrise General Hospital</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <label for="nav-toggle" class="menu-btn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+      <span class="hosp-name js-hospital">Sunrise General Hospital</span><span class="portal-pill js-portal"></span>
+      <form class="search" role="search" action="patients.html" method="get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><label class="sr-only" for="globalSearch">Search patients</label>
+        <input id="globalSearch" name="q" type="search" placeholder="Search patients"></form>
+      <div class="top-actions">
+        <a class="icon-btn" href="notifications.html" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="count" id="bellCount" hidden></span></a>
+        <div class="user"><span class="avatar av1" id="userAvatar">..</span><div class="t"><b id="userName">Loading</b><span class="role" id="userRole"></span></div></div>
+        <button class="btn ghost sm" id="logoutBtn" type="button">Sign out</button>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-head"><div><div class="crumbs"><span class="js-hospital">Sunrise General Hospital</span> / Billing</div><h1>Billing</h1><p id="pageSub">Invoices and cash payments.</p></div><div class="head-actions" id="headActions"><span id="exportBox"></span><button class="btn" type="button" id="newBtn" hidden>+ New invoice</button></div></div>
+      <div id="msg"></div>
+      <div id="content">
+<div class="grid cols-4 mb" id="sumCards"></div>
+<div class="card flush"><form class="filters" id="filterForm"><div class="f"><label>Search</label><input type="search" id="fQ" placeholder="Invoice no, patient name or ID"></div><div class="f"><label>Status</label><select id="fStatus"><option value="">All</option><option>Unpaid</option><option>Partially Paid</option><option>Paid</option><option>Cancelled</option></select></div><div class="f"><label>From</label><input type="date" id="fFrom"></div><div class="f"><label>To</label><input type="date" id="fTo"></div><div class="f btns"><button class="btn sm" type="submit">Search</button><button class="btn ghost sm" type="button" id="resetBtn">Reset</button></div></form>
+<div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Date</th><th>Patient</th><th class="right">Total</th><th class="right">Paid</th><th class="right">Balance</th><th>Status</th><th>Actions</th></tr></thead><tbody id="listBody"></tbody></table></div><div class="pager"><span id="pagerText"></span><div id="pager"></div></div></div>
+<dialog id="invDlg" class="wide"><form id="invForm" autocomplete="off">
+  <div class="dlg-head"><h2 id="invDlgTitle">New invoice</h2><button type="button" class="x" data-close aria-label="Close">&times;</button></div>
+  <div class="dlg-body"><div id="invFormErr"></div><input type="hidden" id="invId"><div class="field" id="invPatientField"><label class="req" for="pSearch">Patient</label><input id="pSearch" placeholder="Type a name, phone or ID (2+ characters)" autocomplete="off"><input type="hidden" id="pId"><div id="pResults"></div></div>
+<label>Items</label><div class="table-wrap"><table style="min-width:560px"><thead><tr><th style="width:34%">Service</th><th>Description</th><th style="width:70px">Qty</th><th style="width:110px">Unit price</th><th class="right" style="width:100px">Total</th><th style="width:34px"></th></tr></thead><tbody id="itemsBody"></tbody></table></div>
+<button class="btn ghost sm" type="button" id="addItem" style="margin:6px 0 10px">+ Add item</button>
+<div class="form-grid two"><div class="field"><label for="invDiscount">Discount <span class="muted">(needs permission)</span></label><input id="invDiscount" inputmode="decimal" placeholder="0.00"></div><div class="field"><label for="invDue">Due date</label><input type="date" id="invDue"></div></div>
+<div class="field"><label for="invNotes">Notes</label><input id="invNotes" maxlength="255"></div>
+<ul class="list-plain"><li><span>Subtotal</span><b id="tSub">0.00</b></li><li><span>Discount</span><b id="tDisc">0.00</b></li><li><span><b>Total</b></span><b id="tTotal">0.00</b></li></ul></div>
+  <div class="dlg-foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" type="submit">Save invoice</button></div></form></dialog>
+<dialog id="viewDlg" class="wide"><div class="dlg-head no-print"><h2 id="viewTitle">Invoice</h2><button type="button" class="x" data-close aria-label="Close">&times;</button></div><div class="dlg-body" id="viewBody"></div>
+<div class="dlg-foot no-print"><button type="button" class="btn ghost" data-close>Close</button><button type="button" class="btn" id="printInv">Print invoice</button></div></dialog>
+<dialog id="rcptDlg"><div class="dlg-head no-print"><h2>Receipt</h2><button type="button" class="x" data-close aria-label="Close">&times;</button></div><div class="dlg-body" id="rcptBody"></div>
+<div class="dlg-foot no-print"><button type="button" class="btn ghost" data-close>Close</button><button type="button" class="btn" id="printRcpt">Print receipt</button></div></dialog>
+      </div>
+    </main>
+    <footer class="footer">&copy; 2026 <span class="js-hospital">Sunrise General Hospital</span>. All patient and staff data in this demo is fictional.</footer>
+  </div>
+</div>
+<script src="js/common.js"></script>
+<script src="js/billing.js"></script>
+</body>
+</html>

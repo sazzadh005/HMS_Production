@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | Sunrise General Hospital</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-public="1" data-title="Sign in">
+<div class="auth"><aside class="auth-side"><a class="brand" href="login.html"><img src="images/logo.svg" alt=""><span class="js-hospital">Sunrise General Hospital</span></a>
+<div class="pitch"><h2>Patient care, organised in one place.</h2><ul><li>Secure staff portal with role-based access</li><li>Accounts are approved by hospital management</li><li>Every sensitive action is recorded</li></ul></div>
+<p class="small js-hospital">Sunrise General Hospital</p></aside><main class="auth-main"><div class="card auth-card"><h1>Staff sign in</h1><p class="muted"><span class="js-hospital">Sunrise General Hospital</span> portal</p><div id="msg"></div>
+<form id="loginForm"><div class="field"><label for="login">Username or email</label><input id="login" name="login" required autofocus autocomplete="username"></div>
+<div class="field"><label for="password">Password</label><input id="password" name="password" type="password" required autocomplete="current-password"></div>
+<button class="btn block" type="submit">Sign in</button></form>
+<p class="auth-switch"><a href="forgot-password.html">Forgot your password?</a></p>
+<p class="auth-switch" id="regLink" style="margin-top:4px">Need access? <a href="register.html">Request an account</a></p></div></main></div>
+<script src="js/common.js"></script><script src="js/login.js"></script></body></html>

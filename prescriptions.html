@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prescriptions | Sunrise General Hospital</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading" data-page="prescriptions.html" data-title="Prescriptions">
+<div class="app">
+  <input type="checkbox" id="nav-toggle" aria-label="Toggle navigation">
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="index.html"><img src="images/logo.svg" alt=""><span><span class="js-hospital">Sunrise General Hospital</span><small class="js-portal"></small></span></a>
+    <nav class="nav" id="navList"></nav>
+    <div class="sidebar-foot js-hospital">Sunrise General Hospital</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <label for="nav-toggle" class="menu-btn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+      <span class="hosp-name js-hospital">Sunrise General Hospital</span><span class="portal-pill js-portal"></span>
+      <form class="search" role="search" action="patients.html" method="get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><label class="sr-only" for="globalSearch">Search patients</label>
+        <input id="globalSearch" name="q" type="search" placeholder="Search patients"></form>
+      <div class="top-actions">
+        <a class="icon-btn" href="notifications.html" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="count" id="bellCount" hidden></span></a>
+        <div class="user"><span class="avatar av1" id="userAvatar">..</span><div class="t"><b id="userName">Loading</b><span class="role" id="userRole"></span></div></div>
+        <button class="btn ghost sm" id="logoutBtn" type="button">Sign out</button>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-head"><div><div class="crumbs"><span class="js-hospital">Sunrise General Hospital</span> / Prescriptions</div><h1>Prescriptions</h1><p id="pageSub">Prescriptions for patients in your scope.</p></div><div class="head-actions" id="headActions"><button class="btn" type="button" id="newBtn" hidden>+ New prescription</button></div></div>
+      <div id="msg"></div>
+      <div id="content">
+<div class="card flush">
+  <form class="filters" id="filterForm"><div class="f"><label>Search</label><input type="search" id="fQ" placeholder="Patient or diagnosis"></div><div class="f btns"><button class="btn sm" type="submit">Search</button><button class="btn ghost sm" type="button" id="resetBtn">Reset</button></div></form>
+  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Patient</th><th>Diagnosis</th><th>Doctor</th><th>Actions</th></tr></thead><tbody id="listBody"></tbody></table></div><div class="pager"><span id="pagerText"></span><div id="pager"></div></div></div>
+<dialog id="rxDlg"><form id="rxForm" autocomplete="off">
+  <div class="dlg-head"><h2 id="rxDlgTitle">Prescription</h2><button type="button" class="x" data-close aria-label="Close">&times;</button></div>
+  <div class="dlg-body"><div id="rxFormErr"></div><input type="hidden" name="id" id="rxId"><div class="field" id="rxPatientField"><label class="req" for="pSearch">Patient</label><input id="pSearch" placeholder="Type a name or ID (2+ letters)" autocomplete="off"><input type="hidden" name="patient_id" id="pId"><div id="pResults"></div></div>
+<div class="field"><label class="req" for="diagnosis">Diagnosis</label><input id="diagnosis" name="diagnosis" maxlength="255" required></div>
+<div class="field"><label class="req" for="medications">Medications</label><textarea id="medications" name="medications" maxlength="3000" required placeholder="One medicine per line: name, dose, frequency"></textarea></div>
+<div class="field"><label for="instructions">Instructions</label><textarea id="instructions" name="instructions" maxlength="2000"></textarea></div></div>
+  <div class="dlg-foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" type="submit">Save prescription</button></div></form></dialog>
+<dialog id="rxView" class="wide"><div class="dlg-head no-print"><h2>Prescription</h2><button type="button" class="x" data-close aria-label="Close">&times;</button></div><div class="dlg-body" id="rxViewBody"></div>
+<div class="dlg-foot"><button type="button" class="btn ghost" data-close>Close</button><button type="button" class="btn" id="printBtn">Print</button></div></dialog>
+      </div>
+    </main>
+    <footer class="footer">&copy; 2026 <span class="js-hospital">Sunrise General Hospital</span>. All patient and staff data in this demo is fictional.</footer>
+  </div>
+</div>
+<script src="js/common.js"></script>
+<script src="js/prescriptions.js"></script>
+</body>
+</html>

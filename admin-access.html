@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Access Requests | Sunrise General Hospital</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading" data-page="admin-access.html" data-title="Access Requests">
+<div class="app">
+  <input type="checkbox" id="nav-toggle" aria-label="Toggle navigation">
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="index.html"><img src="images/logo.svg" alt=""><span><span class="js-hospital">Sunrise General Hospital</span><small class="js-portal"></small></span></a>
+    <nav class="nav" id="navList"></nav>
+    <div class="sidebar-foot js-hospital">Sunrise General Hospital</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <label for="nav-toggle" class="menu-btn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+      <span class="hosp-name js-hospital">Sunrise General Hospital</span><span class="portal-pill js-portal"></span>
+      <form class="search" role="search" action="patients.html" method="get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><label class="sr-only" for="globalSearch">Search patients</label>
+        <input id="globalSearch" name="q" type="search" placeholder="Search patients"></form>
+      <div class="top-actions">
+        <a class="icon-btn" href="notifications.html" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="count" id="bellCount" hidden></span></a>
+        <div class="user"><span class="avatar av1" id="userAvatar">..</span><div class="t"><b id="userName">Loading</b><span class="role" id="userRole"></span></div></div>
+        <button class="btn ghost sm" id="logoutBtn" type="button">Sign out</button>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-head"><div><div class="crumbs"><span class="js-hospital">Sunrise General Hospital</span> / Access Requests</div><h1>Access Requests</h1><p id="pageSub">Review requests for additional permissions.</p></div><div class="head-actions" id="headActions"></div></div>
+      <div id="msg"></div>
+      <div id="content">
+<div class="card flush"><form class="filters" id="filterForm"><div class="f"><label>Status</label><select id="fStatus"><option value="Pending">Pending</option><option value="">All</option><option>Approved</option><option>Rejected</option></select></div><div class="f"><label>User</label><input type="search" id="fQ" placeholder="Name or username"></div><div class="f btns"><button class="btn sm" type="submit">Search</button><button class="btn ghost sm" type="button" id="resetBtn">Reset</button></div></form>
+<div class="table-wrap"><table><thead><tr><th>Requested</th><th>User</th><th>Permissions</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead><tbody id="listBody"></tbody></table></div><div class="pager"><span id="pagerText"></span><div id="pager"></div></div></div>
+      </div>
+    </main>
+    <footer class="footer">&copy; 2026 <span class="js-hospital">Sunrise General Hospital</span>. All patient and staff data in this demo is fictional.</footer>
+  </div>
+</div>
+<script src="js/common.js"></script>
+<script src="js/admin-access.js"></script>
+</body>
+</html>

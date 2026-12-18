@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roles & Permissions | Sunrise General Hospital</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading" data-page="admin-rbac.html" data-title="Roles & Permissions">
+<div class="app">
+  <input type="checkbox" id="nav-toggle" aria-label="Toggle navigation">
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="index.html"><img src="images/logo.svg" alt=""><span><span class="js-hospital">Sunrise General Hospital</span><small class="js-portal"></small></span></a>
+    <nav class="nav" id="navList"></nav>
+    <div class="sidebar-foot js-hospital">Sunrise General Hospital</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <label for="nav-toggle" class="menu-btn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+      <span class="hosp-name js-hospital">Sunrise General Hospital</span><span class="portal-pill js-portal"></span>
+      <form class="search" role="search" action="patients.html" method="get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><label class="sr-only" for="globalSearch">Search patients</label>
+        <input id="globalSearch" name="q" type="search" placeholder="Search patients"></form>
+      <div class="top-actions">
+        <a class="icon-btn" href="notifications.html" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="count" id="bellCount" hidden></span></a>
+        <div class="user"><span class="avatar av1" id="userAvatar">..</span><div class="t"><b id="userName">Loading</b><span class="role" id="userRole"></span></div></div>
+        <button class="btn ghost sm" id="logoutBtn" type="button">Sign out</button>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-head"><div><div class="crumbs"><span class="js-hospital">Sunrise General Hospital</span> / Roles & Permissions</div><h1>Roles & Permissions</h1><p id="pageSub">Control exactly what every role and user can do.</p></div><div class="head-actions" id="headActions"></div></div>
+      <div id="msg"></div>
+      <div id="content">
+<div class="card flush"><div class="tabs" id="tabs"><button class="on" data-tab="roles">Roles</button><button data-tab="users">User permissions</button><button data-tab="compare">Compare roles</button></div>
+<div id="tab-roles" class="dlg-body"><div class="grid" style="grid-template-columns:230px 1fr"><div><div id="roleList"></div><button class="btn ghost sm block" style="margin-top:8px" type="button" id="newRoleBtn">+ New role</button></div>
+ <div id="roleEditor"><p class="muted">Select a role.</p></div></div></div>
+<div id="tab-users" class="dlg-body" hidden><div class="form-grid two"><div class="field"><label for="uSearch">Find a user</label><input id="uSearch" placeholder="Type a name or username"><div id="uResults"></div></div></div><div id="userEditor"></div></div>
+<div id="tab-compare" class="dlg-body" hidden><div class="form-grid two"><div class="field"><label for="cmpA">Role A</label><select id="cmpA"></select></div><div class="field"><label for="cmpB">Role B</label><select id="cmpB"></select></div></div><div id="cmpOut"></div></div></div>
+<dialog id="roleDlg"><form id="roleForm" autocomplete="off">
+  <div class="dlg-head"><h2 id="roleDlgTitle">New role</h2><button type="button" class="x" data-close aria-label="Close">&times;</button></div>
+  <div class="dlg-body"><div id="roleFormErr"></div><div class="field"><label class="req" for="rName">Role name</label><input id="rName" required maxlength="60"></div><div class="form-grid two"><div class="field"><label for="rPortal">Portal type</label><select id="rPortal"><option value="staff">Staff</option><option value="doctor">Doctor</option><option value="reception">Receptionist</option><option value="lab">Laboratory</option><option value="billing">Billing</option></select></div>
+<div class="field"><label for="rCopy">Copy permissions from</label><select id="rCopy"></select></div></div><label style="font-weight:600"><input type="checkbox" id="rSelf"> Allow people to choose this role when registering</label></div>
+  <div class="dlg-foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" type="submit">Create role</button></div></form></dialog>
+      </div>
+    </main>
+    <footer class="footer">&copy; 2026 <span class="js-hospital">Sunrise General Hospital</span>. All patient and staff data in this demo is fictional.</footer>
+  </div>
+</div>
+<script src="js/common.js"></script>
+<script src="js/admin-rbac.js"></script>
+</body>
+</html>

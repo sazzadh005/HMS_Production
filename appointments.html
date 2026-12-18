@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appointments | Sunrise General Hospital</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading" data-page="appointments.html" data-title="Appointments">
+<div class="app">
+  <input type="checkbox" id="nav-toggle" aria-label="Toggle navigation">
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="index.html"><img src="images/logo.svg" alt=""><span><span class="js-hospital">Sunrise General Hospital</span><small class="js-portal"></small></span></a>
+    <nav class="nav" id="navList"></nav>
+    <div class="sidebar-foot js-hospital">Sunrise General Hospital</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <label for="nav-toggle" class="menu-btn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+      <span class="hosp-name js-hospital">Sunrise General Hospital</span><span class="portal-pill js-portal"></span>
+      <form class="search" role="search" action="patients.html" method="get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><label class="sr-only" for="globalSearch">Search patients</label>
+        <input id="globalSearch" name="q" type="search" placeholder="Search patients"></form>
+      <div class="top-actions">
+        <a class="icon-btn" href="notifications.html" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="count" id="bellCount" hidden></span></a>
+        <div class="user"><span class="avatar av1" id="userAvatar">..</span><div class="t"><b id="userName">Loading</b><span class="role" id="userRole"></span></div></div>
+        <button class="btn ghost sm" id="logoutBtn" type="button">Sign out</button>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-head"><div><div class="crumbs"><span class="js-hospital">Sunrise General Hospital</span> / Appointments</div><h1>Appointments</h1><p id="pageSub">Schedule and manage appointments.</p></div><div class="head-actions" id="headActions"><span id="exportBox"></span><button class="btn" type="button" id="newBtn" hidden>+ New appointment</button></div></div>
+      <div id="msg"></div>
+      <div id="content">
+<div class="card flush">
+  <form class="filters" id="filterForm"><div class="f"><label>Patient</label><input type="search" id="fQ" placeholder="Name or ID"></div><div class="f"><label>From</label><input type="date" id="fFrom"></div><div class="f"><label>To</label><input type="date" id="fTo"></div><div class="f"><label>Status</label><select id="fStatus"><option value="">All</option><option>Confirmed</option><option>Waiting</option><option>Checked-in</option><option>Completed</option><option>Cancelled</option></select></div><div class="f"><label>Doctor</label><select id="fDoctor"><option value="0">All</option></select></div><div class="f btns"><button class="btn sm" type="submit">Search</button><button class="btn ghost sm" type="button" id="resetBtn">Reset</button></div></form>
+  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Time</th><th>Patient</th><th>Doctor</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead><tbody id="listBody"></tbody></table></div><div class="pager"><span id="pagerText"></span><div id="pager"></div></div></div>
+<dialog id="apptDlg"><form id="apptForm" autocomplete="off">
+  <div class="dlg-head"><h2 id="apptDlgTitle">Appointment</h2><button type="button" class="x" data-close aria-label="Close">&times;</button></div>
+  <div class="dlg-body"><div id="apptFormErr"></div><input type="hidden" name="id" id="apptId"><div class="field"><label class="req" for="pSearch">Patient</label><input id="pSearch" placeholder="Type a name or ID (2+ letters)" autocomplete="off"><input type="hidden" name="patient_id" id="pId"><div id="pResults"></div></div>
+<div class="field"><label class="req" for="doctor_id">Doctor</label><select id="doctor_id" name="doctor_id" required></select></div>
+<div class="form-grid two"><div class="field"><label class="req" for="appointment_date">Date</label><input type="date" id="appointment_date" name="appointment_date" required></div><div class="field"><label class="req" for="appointment_time">Time</label><input type="time" id="appointment_time" name="appointment_time" required></div></div>
+<div class="field"><label for="reason">Reason</label><input id="reason" name="reason" maxlength="255"></div></div>
+  <div class="dlg-foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" type="submit">Save appointment</button></div></form></dialog>
+      </div>
+    </main>
+    <footer class="footer">&copy; 2026 <span class="js-hospital">Sunrise General Hospital</span>. All patient and staff data in this demo is fictional.</footer>
+  </div>
+</div>
+<script src="js/common.js"></script>
+<script src="js/appointments.js"></script>
+</body>
+</html>

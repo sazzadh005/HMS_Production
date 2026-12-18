@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit Patient | Sunrise General Hospital</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading" data-page="patient-edit.html" data-title="Edit Patient">
+<div class="app">
+  <input type="checkbox" id="nav-toggle" aria-label="Toggle navigation">
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="index.html"><img src="images/logo.svg" alt=""><span><span class="js-hospital">Sunrise General Hospital</span><small class="js-portal"></small></span></a>
+    <nav class="nav" id="navList"></nav>
+    <div class="sidebar-foot js-hospital">Sunrise General Hospital</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <label for="nav-toggle" class="menu-btn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+      <span class="hosp-name js-hospital">Sunrise General Hospital</span><span class="portal-pill js-portal"></span>
+      <form class="search" role="search" action="patients.html" method="get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><label class="sr-only" for="globalSearch">Search patients</label>
+        <input id="globalSearch" name="q" type="search" placeholder="Search patients"></form>
+      <div class="top-actions">
+        <a class="icon-btn" href="notifications.html" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="count" id="bellCount" hidden></span></a>
+        <div class="user"><span class="avatar av1" id="userAvatar">..</span><div class="t"><b id="userName">Loading</b><span class="role" id="userRole"></span></div></div>
+        <button class="btn ghost sm" id="logoutBtn" type="button">Sign out</button>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-head"><div><div class="crumbs"><span class="js-hospital">Sunrise General Hospital</span> / Edit Patient</div><h1>Edit Patient</h1><p id="pageSub">Update the patient record.</p></div><div class="head-actions" id="headActions"></div></div>
+      <div id="msg"></div>
+      <div id="content">
+<div class="card" style="max-width:900px"><div id="formErrors"></div><form id="patientForm" autocomplete="off"><div class="form-grid">
+  <div class="field"><label class="req" for="first_name">First name</label><input id="first_name" name="first_name" maxlength="60" required></div>
+  <div class="field"><label class="req" for="last_name">Last name</label><input id="last_name" name="last_name" maxlength="60" required></div>
+  <div class="field"><label class="req" for="date_of_birth">Date of birth</label><input id="date_of_birth" name="date_of_birth" type="date" required></div>
+  <div class="field"><label for="gender">Gender</label><select id="gender" name="gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+  <div class="field"><label class="req" for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" pattern="[0-9+\-\s]{7,20}" maxlength="20" title="Digits, spaces, + and - only" required placeholder="01711-234567"></div>
+  <div class="field"><label for="blood_group">Blood group</label><select id="blood_group" name="blood_group"><option value="">Unknown</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
+  <div class="field full"><label for="email">Email address (optional)</label><input id="email" name="email" type="email" maxlength="120"></div>
+  <div class="field full"><label for="address">Address</label><input id="address" name="address" maxlength="200"></div>
+  <div class="field"><label for="department_id">Department</label><select id="department_id" name="department_id"><option value="">None</option></select></div>
+  <div class="field"><label for="emergency_contact">Emergency contact</label><input id="emergency_contact" name="emergency_contact" type="tel" inputmode="tel" pattern="[0-9+\-\s]{7,20}" maxlength="20" title="Digits, spaces, + and - only" placeholder="01812-345678"></div>
+  <div class="field"><label for="status">Patient status</label><select id="status" name="status"><option>Outpatient</option><option>Admitted</option><option>Follow-up</option><option>Discharged</option></select></div>
+  <div class="field"><label for="ward">Ward / bed (if admitted)</label><input id="ward" name="ward" maxlength="60"></div>
+  <div class="field" id="doctorField" hidden><label for="assigned_doctor_id">Responsible doctor</label><select id="assigned_doctor_id" name="assigned_doctor_id"><option value="">Not assigned</option></select></div>
+  <div class="field full"><label for="notes">Notes</label><textarea id="notes" name="notes" maxlength="2000"></textarea></div>
+</div>
+<div class="form-actions"><button class="btn" type="submit">Save changes</button><a class="btn ghost" id="cancelLink" href="patients.html">Cancel</a></div></form></div>
+      </div>
+    </main>
+    <footer class="footer">&copy; 2026 <span class="js-hospital">Sunrise General Hospital</span>. All patient and staff data in this demo is fictional.</footer>
+  </div>
+</div>
+<script src="js/common.js"></script>
+<script src="js/patient-edit.js"></script>
+</body>
+</html>

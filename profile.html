@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Profile | Sunrise General Hospital</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading" data-page="profile.html" data-title="My Profile">
+<div class="app">
+  <input type="checkbox" id="nav-toggle" aria-label="Toggle navigation">
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="index.html"><img src="images/logo.svg" alt=""><span><span class="js-hospital">Sunrise General Hospital</span><small class="js-portal"></small></span></a>
+    <nav class="nav" id="navList"></nav>
+    <div class="sidebar-foot js-hospital">Sunrise General Hospital</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <label for="nav-toggle" class="menu-btn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+      <span class="hosp-name js-hospital">Sunrise General Hospital</span><span class="portal-pill js-portal"></span>
+      <form class="search" role="search" action="patients.html" method="get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><label class="sr-only" for="globalSearch">Search patients</label>
+        <input id="globalSearch" name="q" type="search" placeholder="Search patients"></form>
+      <div class="top-actions">
+        <a class="icon-btn" href="notifications.html" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="count" id="bellCount" hidden></span></a>
+        <div class="user"><span class="avatar av1" id="userAvatar">..</span><div class="t"><b id="userName">Loading</b><span class="role" id="userRole"></span></div></div>
+        <button class="btn ghost sm" id="logoutBtn" type="button">Sign out</button>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-head"><div><div class="crumbs"><span class="js-hospital">Sunrise General Hospital</span> / My Profile</div><h1>My Profile</h1><p id="pageSub">Your account information and access.</p></div><div class="head-actions" id="headActions"></div></div>
+      <div id="msg"></div>
+      <div id="content">
+<div class="grid cols-2 mb">
+ <div class="card"><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><span id="photoBox"></span><div><h2 id="pName"></h2><span class="muted small" id="pRole"></span><div id="pPortal" style="margin-top:3px"></div></div></div>
+  <dl class="kv" id="pDetails"></dl>
+  <form id="photoForm" hidden style="margin-top:12px"><label class="small" for="photoFile">Change photo (JPG/PNG, max 2 MB)</label><input type="file" id="photoFile" name="photo" accept="image/png,image/jpeg" required><button class="btn ghost sm" style="margin-top:6px" type="submit">Upload photo</button></form></div>
+ <div class="grid">
+  <div class="card" id="editCard" hidden><h2 style="margin-bottom:8px">Edit my details</h2><div id="profErr"></div><form id="profileForm"><div class="field"><label class="req" for="full_name">Full name</label><input id="full_name" name="full_name" required maxlength="100"></div>
+   <div class="form-grid two"><div class="field"><label class="req" for="phone">Phone</label><input id="phone" name="phone" required maxlength="20" pattern="[0-9+\-\s]{7,20}" title="Digits, spaces, + and - only"></div><div class="field"><label class="req" for="email">Email</label><input id="email" name="email" type="email" required maxlength="120"></div></div>
+   <p class="hint" style="margin-bottom:8px">Your role, department, status and permissions can only be changed by an administrator.</p><button class="btn" type="submit">Save</button></form></div>
+  <div class="card" id="pwCard" hidden><h2 style="margin-bottom:8px">Change password</h2><div id="pwErr"></div><form id="pwForm"><div class="field"><label for="current_password">Current password</label><input type="password" id="current_password" name="current_password" required autocomplete="current-password"></div>
+   <div class="form-grid two"><div class="field"><label for="new_password">New password</label><input type="password" id="new_password" name="new_password" required minlength="8" autocomplete="new-password"></div><div class="field"><label for="confirm_password">Confirm</label><input type="password" id="confirm_password" name="confirm_password" required minlength="8" autocomplete="new-password"></div></div>
+   <button class="btn" type="submit">Change password</button></form></div>
+ </div></div>
+<div class="card mb"><div class="card-head"><h2>Additional access</h2><button class="btn sm" type="button" id="reqBtn" hidden>Request additional access</button></div>
+ <p class="muted small" style="margin-bottom:8px">Need a module you cannot open? Send a request with a reason. You get access only after an administrator approves it.</p>
+ <div class="table-wrap"><table><thead><tr><th>Date</th><th>Permissions</th><th>Reason</th><th>Status</th><th>Decision</th></tr></thead><tbody id="reqBody"></tbody></table></div></div>
+<div class="card"><details><summary style="cursor:pointer;font-weight:700">My permissions (<span id="permCount">0</span>)</summary><div id="permList" class="perm-grid" style="margin-top:8px"></div></details></div>
+<dialog id="reqDlg"><form id="reqForm" autocomplete="off">
+  <div class="dlg-head"><h2 id="reqDlgTitle">Request additional access</h2><button type="button" class="x" data-close aria-label="Close">&times;</button></div>
+  <div class="dlg-body"><div id="reqFormErr"></div><div class="field"><label>Select the permissions you need</label><div id="reqPerms" style="max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:7px;padding:6px 10px"></div></div>
+<div class="field"><label class="req" for="reqReason">Why do you need it?</label><textarea id="reqReason" name="reason" maxlength="500" required placeholder="At least 10 characters"></textarea></div></div>
+  <div class="dlg-foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" type="submit">Send request</button></div></form></dialog>
+      </div>
+    </main>
+    <footer class="footer">&copy; 2026 <span class="js-hospital">Sunrise General Hospital</span>. All patient and staff data in this demo is fictional.</footer>
+  </div>
+</div>
+<script src="js/common.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

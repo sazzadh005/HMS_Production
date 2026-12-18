@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing Setup | Sunrise General Hospital</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading" data-page="billing-setup.html" data-title="Billing Setup">
+<div class="app">
+  <input type="checkbox" id="nav-toggle" aria-label="Toggle navigation">
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="index.html"><img src="images/logo.svg" alt=""><span><span class="js-hospital">Sunrise General Hospital</span><small class="js-portal"></small></span></a>
+    <nav class="nav" id="navList"></nav>
+    <div class="sidebar-foot js-hospital">Sunrise General Hospital</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <label for="nav-toggle" class="menu-btn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+      <span class="hosp-name js-hospital">Sunrise General Hospital</span><span class="portal-pill js-portal"></span>
+      <form class="search" role="search" action="patients.html" method="get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><label class="sr-only" for="globalSearch">Search patients</label>
+        <input id="globalSearch" name="q" type="search" placeholder="Search patients"></form>
+      <div class="top-actions">
+        <a class="icon-btn" href="notifications.html" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="count" id="bellCount" hidden></span></a>
+        <div class="user"><span class="avatar av1" id="userAvatar">..</span><div class="t"><b id="userName">Loading</b><span class="role" id="userRole"></span></div></div>
+        <button class="btn ghost sm" id="logoutBtn" type="button">Sign out</button>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-head"><div><div class="crumbs"><span class="js-hospital">Sunrise General Hospital</span> / Billing Setup</div><h1>Billing Setup</h1><p id="pageSub">Service prices and payment methods.</p></div><div class="head-actions" id="headActions"></div></div>
+      <div id="msg"></div>
+      <div id="content">
+<div class="grid split mb"><div class="card flush"><div class="card-head"><h2>Services and prices</h2><button class="btn sm" id="newSvc" type="button">+ New service</button></div>
+<div class="table-wrap"><table><thead><tr><th>Service</th><th>Category</th><th class="right">Price</th><th>Status</th><th>Actions</th></tr></thead><tbody id="svcBody"></tbody></table></div></div>
+<div class="card flush"><div class="card-head"><h2>Payment methods</h2></div><p class="hint" style="padding:0 14px 8px">Cash is available now. Bank, card, mobile banking and online payment are prepared in the database and can be switched on after they are built.</p>
+<div class="table-wrap"><table style="min-width:0"><thead><tr><th>Method</th><th>Status</th><th></th></tr></thead><tbody id="methodBody"></tbody></table></div></div></div>
+<dialog id="svcDlg"><form id="svcForm" autocomplete="off">
+  <div class="dlg-head"><h2 id="svcDlgTitle">Service</h2><button type="button" class="x" data-close aria-label="Close">&times;</button></div>
+  <div class="dlg-body"><div id="svcFormErr"></div><input type="hidden" id="sId"><div class="field"><label class="req" for="sName">Name</label><input id="sName" required maxlength="120"></div><div class="form-grid two"><div class="field"><label for="sCat">Category</label><select id="sCat"></select></div><div class="field"><label class="req" for="sPrice">Price</label><input id="sPrice" inputmode="decimal" required placeholder="0.00"></div></div>
+<p class="hint">Changing a price does not change invoices that were already created.</p></div>
+  <div class="dlg-foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" type="submit">Save</button></div></form></dialog>
+      </div>
+    </main>
+    <footer class="footer">&copy; 2026 <span class="js-hospital">Sunrise General Hospital</span>. All patient and staff data in this demo is fictional.</footer>
+  </div>
+</div>
+<script src="js/common.js"></script>
+<script src="js/billing-setup.js"></script>
+</body>
+</html>
